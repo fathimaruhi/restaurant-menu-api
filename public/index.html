@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Restaurant Menu</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h1 class="title">Saffron Spoon</h1>
+  <p class="tagline">Elegant • Fresh • Handcrafted</p>
+</header>
+
+<div class="button-row">
+  <button id="full">Full Menu</button>
+  <button id="veg">Vegetarian Only</button>
+  <button id="cats">Categories</button>
+</div>
+
+<div id="output" class="menu-grid"></div>
+
+<script>
+const output = document.getElementById("output");
+
+function displayMenu(items) {
+  output.innerHTML = "";
+  
+  items.forEach(item => {
+    output.innerHTML += `
+      <div class="card">
+        <div class="img-box">
+          <img src="${item.image}" alt="${item.name}">
+        </div>
+
+        <div class="card-content">
+          <div class="top-row">
+            <h2>${item.name}</h2>
+            <span class="${item.isVegetarian ? "veg-dot" : "nonveg-dot"}"></span>
+          </div>
+
+          <div class="category">${item.category}</div>
+          <div class="price">₹${item.price}</div>
+          <p class="desc">${item.description}</p>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function displayCategories(data) {
+  output.innerHTML = "";
+  data.categories.forEach(cat => {
+    output.innerHTML += `
+      <div class="card category-card">
+        <h2>${cat.name}</h2>
+        <p>${cat.itemCount} Items</p>
+      </div>
+    `;
+  });
+}
+
+document.getElementById("full").onclick = () =>
+  fetch("/menu").then(res => res.json()).then(displayMenu);
+
+document.getElementById("veg").onclick = () =>
+  fetch("/menu/vegetarian").then(res => res.json()).then(displayMenu);
+
+document.getElementById("cats").onclick = () =>
+  fetch("/menu/categories").then(res => res.json()).then(displayCategories);
+
+</script>
+
+</body>
+</html>

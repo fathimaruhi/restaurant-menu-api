@@ -1,0 +1,151 @@
+/* --- Overall Layout --- */
+body {
+  font-family: "Segoe UI", sans-serif;
+  margin: 0;
+  background: #f7f7f7;
+  color: #222;
+}
+
+/* --- Header --- */
+header {
+  padding: 40px 20px;
+  background: #111;
+  color: #d4af37;
+  text-align: center;
+}
+
+.title {
+  font-size: 42px;
+  letter-spacing: 1px;
+}
+
+.tagline {
+  opacity: 0.9;
+}
+
+/* --- Buttons --- */
+.button-row {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.button-row button {
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 25px;
+  margin: 8px;
+  border: 2px solid #d4af37;
+  background: #111;
+  color: #d4af37;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.button-row button:hover {
+  background: #d4af37;
+  color: #111;
+  transform: translateY(-3px);
+}
+
+/* --- Grid Layout --- */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  padding: 30px;
+}
+
+/* --- Dish Card --- */
+.card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+/* --- Image Box --- */
+.img-box {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+}
+
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s;
+}
+
+.card:hover img {
+  transform: scale(1.08);
+}
+
+/* --- Card Content --- */
+.card-content {
+  padding: 18px;
+  text-align: left;
+}
+
+/* --- Top Row --- */
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+/* --- Veg / Non-Veg Dot --- */
+.veg-dot, .nonveg-dot {
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.veg-dot {
+  background: #2ecc71;
+}
+
+.nonveg-dot {
+  background: #e74c3c;
+}
+
+/* --- Category Tag --- */
+.category {
+  font-size: 13px;
+  background: #d4af37;
+  color: #111;
+  padding: 5px 12px;
+  border-radius: 15px;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+/* --- Price --- */
+.price {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+/* --- Description --- */
+.desc {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.4;
+}
+
+/* --- Category Cards --- */
+.category-card {
+  padding: 30px;
+}

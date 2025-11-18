@@ -1,0 +1,26 @@
+# Node modules should NOT be uploaded
+node_modules/
+
+# Environment files
+.env
+
+# Logs
+*.log
+
+# macOS system files
+.DS_Store
+
+# Windows system files
+Thumbs.db
+
+# Temporary folders
+tmp/
+temp/
+
+# Build folders (if any)
+dist/
+.cache/
+
+# IDE files
+.vscode/
+.idea/
